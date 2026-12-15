@@ -129,6 +129,12 @@ bd prime                # Refresh Beads context
 ## Check command
 None yet. Add `make check` (or `npm run check`) with the first code and name it here.
 
+## Build & check
+- One check command: **`make check`** (guard tests, `cargo fmt --check`, `clippy -D warnings`, `cargo test`, `flutter analyze`, `flutter test`).
+- Toolchains pinned: Rust in `backend/rust-toolchain.toml`, Flutter via fvm (`.fvmrc`, use `fvm flutter …`).
+- Layout: `backend/` Cargo workspace (`crates/pipeline` = pure algorithm, no IO; `crates/api` = axum server + SQLite + raw file store, binary `track-timer`), `app/` Flutter (web build served by the binary).
+- Golden accuracy report: `make test-golden` (needs the private `tests/golden/` clone; skips cleanly without it).
+
 ## Run & reach
 Nothing runs yet. Fill this in (URL, port, service, restart, preview port) the first time something needs to run.
 

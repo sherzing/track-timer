@@ -19,3 +19,12 @@ reports/golden*
 *.pem
 *.key
 secrets/
+
+# FVM Version Cache
+.fvm/
+# Toolchains / builds / local data
+backend/target/
+app/build/
+app/.dart_tool/
+data/
+reports/

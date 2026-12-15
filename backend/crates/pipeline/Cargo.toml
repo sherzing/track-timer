@@ -1,0 +1,14 @@
+[package]
+name = "pipeline"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+description = "Pure ride pipeline: parse → points → track zone → gate → laps → stats. No IO."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+fitparser = "0.12"
+chrono = { version = "0.4", default-features = false, features = ["std", "serde"] }
+csv = "1"
