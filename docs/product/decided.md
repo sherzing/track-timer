@@ -2,6 +2,9 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-23 2026-12-15 [me] Start/finish line is a gate across the track width (4–5 m MX) plus GPS margin; tolerances tuned on your Garmin golden rides via reports/golden.md [assumed: 20 m default gate for 1 Hz] (bead tt-4p4)
+- D-22 2026-12-15 [me] Data safety is a hard requirement: raw files byte-for-byte write-once with SHA-256, atomic imports, read-only to Garmin, trash instead of delete, backups + tested restore, daily integrity check [assumed: the concrete mechanisms] (bead tt-4p4)
+- D-21 2026-12-15 [me] Tracks get a type (circuit, motocross, supercross, enduro/desert, running track, pump track, other), independent of kind, so tracks stay distinguishable with more users (bead tt-4p4)
 - D-20 2026-12-15 [me] Tracks are detected once from a session and stored, versioned per venue with a label (e.g. DMX season 26/27) and a kind (permanent/season/one-off); matched by loop shape, not just geofence [assumed: shape tolerance 5 m / 5 %, merge/split overrides] (bead tt-4p4)
 - D-19 2026-12-15 [me] Any Garmin ride can be reassigned on its own; default goes to the current watch wearer (switchable, e.g. lent to a kid) [assumed: the 'watch wearer' switch] (bead tt-4p4)
 - D-18 2026-12-15 [me] Activities: generic model now (activity type per ride, all Garmin GPS types synced, laps for any loop with per-activity profiles), MX focus; best efforts/segments for non-loop rides in a later slice (bead tt-4p4)

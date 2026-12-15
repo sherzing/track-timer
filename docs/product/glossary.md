@@ -7,6 +7,9 @@ _Domain terms, one line each._
 - **Source:** where a ride came from: `garmin-sync`, `fit-upload` or `racebox-file`.
 - **Venue:** a place where tracks are ridden (a geofence), e.g. DMX or MX Ride. It holds one or more tracks.
 - **Track:** one layout at a venue, detected once from a session and stored, with its shape, start/finish line, confirmed entry/exit and a label (e.g. *DMX season 26/27*). Lap times compare only within one track.
+- **Track type:** what the track is: circuit, motocross, supercross, enduro/desert, running track, pump track, other. Independent of the kind.
+- **Raw file:** a source file stored byte-for-byte, write-once, with its SHA-256. All other data is derived from it and can be rebuilt.
+- **Gate:** the stored start/finish line as a segment across the track width plus a GPS-error margin; a lap closes wherever the rider crosses it.
 - **Track kind:** `permanent` (a circuit), `season` (relaid about yearly) or `one-off` (a desert race). Used to sort and archive, not to match.
 - **Watch wearer:** who currently wears the Garmin watch. New synced rides default to them.
 - **Start/finish line:** a segment perpendicular to the riding direction. Crossing it in the right direction closes a lap. It's auto-detected.
