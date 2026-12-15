@@ -2,6 +2,8 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-20 2026-12-15 [me] Tracks are detected once from a session and stored, versioned per venue with a label (e.g. DMX season 26/27) and a kind (permanent/season/one-off); matched by loop shape, not just geofence [assumed: shape tolerance 5 m / 5 %, merge/split overrides] (bead tt-4p4)
+- D-19 2026-12-15 [me] Any Garmin ride can be reassigned on its own; default goes to the current watch wearer (switchable, e.g. lent to a kid) [assumed: the 'watch wearer' switch] (bead tt-4p4)
 - D-18 2026-12-15 [me] Activities: generic model now (activity type per ride, all Garmin GPS types synced, laps for any loop with per-activity profiles), MX focus; best efforts/segments for non-loop rides in a later slice (bead tt-4p4)
 - D-17 2026-12-15 [me] Track entry/exit is a judgement call (parking-lot start, joining mid-loop): solved by geometry (track zone = repeated passes) + confidence score + one-tap confirm remembered per track; no LLM (bead tt-4p4)
 - D-16 2026-12-15 [me] Garmin Connect login ported to Rust (no Python sidecar); if it takes > ~2 days or keeps breaking, ship FIT upload only and decide again (bead tt-4p4)

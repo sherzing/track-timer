@@ -5,7 +5,10 @@ _Domain terms, one line each._
 - **Ride:** one imported recording (a Garmin activity or a RaceBox session), with a default rider. Single laps can belong to another rider.
 - **Rider:** the person on the bike. It isn't a login user. Riders are managed by the family account.
 - **Source:** where a ride came from: `garmin-sync`, `fit-upload` or `racebox-file`.
-- **Track:** a known riding area (a geofence) with one stored start/finish line.
+- **Venue:** a place where tracks are ridden (a geofence), e.g. DMX or MX Ride. It holds one or more tracks.
+- **Track:** one layout at a venue, detected once from a session and stored, with its shape, start/finish line, confirmed entry/exit and a label (e.g. *DMX season 26/27*). Lap times compare only within one track.
+- **Track kind:** `permanent` (a circuit), `season` (relaid about yearly) or `one-off` (a desert race). Used to sort and archive, not to match.
+- **Watch wearer:** who currently wears the Garmin watch. New synced rides default to them.
 - **Start/finish line:** a segment perpendicular to the riding direction. Crossing it in the right direction closes a lap. It's auto-detected.
 - **Lap:** the time between two line crossings. `complete` or `partial` (out-lap, in-lap, pit stop, off-loop). Belongs to exactly one rider.
 - **Moto:** a block of laps without a break longer than 60 s.
