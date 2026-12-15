@@ -5,6 +5,9 @@ license.workspace = true
 version.workspace = true
 description = "track-timer HTTP API + storage (SQLite, write-once raw files)"
 
+[lib]
+path = "src/lib.rs"
+
 [[bin]]
 name = "track-timer"
 path = "src/main.rs"
@@ -27,6 +30,7 @@ argon2 = "0.5"
 rand = "0.9"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+time = "0.3"
 axum-extra = { version = "0.12", features = ["cookie"] }
 
 [dev-dependencies]
