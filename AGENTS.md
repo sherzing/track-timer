@@ -131,3 +131,14 @@ None yet. Add `make check` (or `npm run check`) with the first code and name it 
 
 ## Run & reach
 Nothing runs yet. Fill this in (URL, port, service, restart, preview port) the first time something needs to run.
+
+## Public repo rules
+This repo is **public**. Before every commit:
+- No secrets: real values only in `.env` (ignored) or the host's secret store; `.env.example` holds names only.
+- No hostnames, IPs, server names or account IDs in committed config. Deploy config reads them from env/secrets.
+- No personal data: ride files (`*.fit`, RaceBox exports), rider names and GPS tracks stay out. Test rides live in
+  `tests/golden/` (gitignored), a clone of the private repo `sherzing/track-timer-golden`.
+  Tests that need them must skip cleanly when the folder is missing.
+- No references to third-party lap-timer products (D-11).
+- Commit author is the GitHub noreply address (set in local git config).
+- Beads data goes to the private Dolt remote `sherzing/track-timer-beads`, never to this repo.

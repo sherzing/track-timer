@@ -5,3 +5,17 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Private data: never in the public repo
+tests/golden/
+*.fit
+*.vbo
+reports/golden*
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
