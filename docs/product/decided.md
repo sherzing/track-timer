@@ -2,6 +2,7 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-13 2026-12-15 [me] Rider attaches per lap (ride has a default): a kid can wear the watch, or a parent rides behind a kid and those laps go to the kid. Lap/moto-level assignment, not ride splitting [assumed] (bead tt-4p4)
 - D-12 2026-12-15 [me] Repo public, MIT licence (confirmed by you 2026-12-15); beads + golden rides in separate private repos; noreply commit author (bead tt-4xs)
 - D-11 2026-12-15 [me] No references to third-party lap-timer products in docs, beads or Linear; describe the problem generically
 - D-10 2026-12-15 [me] Project renamed mx-track → **track-timer** (Linear project, bead prefix `tt-`, docs; local folder rename after this session)

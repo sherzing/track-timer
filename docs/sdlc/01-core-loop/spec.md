@@ -16,9 +16,12 @@ status: draft — backs intent.md (01 core loop)
 
 ## Riders
 - A family account manages **riders**: a name, a colour, and optionally the bike.
-- Every ride has exactly one rider. Defaults: a Garmin ride goes to the watch owner; a RaceBox ride goes to the **last rider used with that source**.
-- You can multi-select rides (e.g. "all of Saturday's RaceBox rides") and set a rider for all of them in one action.
-- Changing the rider moves the ride's laps and PBs to that rider. Doing the same assignment again changes nothing (idempotent).
+- Every ride has a **default rider**, and every **lap belongs to exactly one rider** (the ride's default unless set otherwise). Defaults: a Garmin ride goes to the watch owner; a RaceBox ride goes to the **last rider used with that source**.
+- **Whole rides:** you can multi-select rides (e.g. "all of Saturday's RaceBox rides", or a Garmin ride where a kid wore the watch) and set a rider for all of them in one action. This sets the rider of every lap in those rides.
+- **Some laps:** in the ride view you can select laps or a whole moto and set a rider for just those (e.g. laps 4–5 of the parent's ride, ridden behind a kid, go to the kid). A watch handover in the pits (> 60 s stop) shows up as a new moto, so it's one tap.
+- The ride list shows a chip for every rider who has laps in the ride.
+- Best laps, PBs, history and consistency are computed **per lap's rider**, so laps ridden behind a kid never count toward the parent's stats, and vice versa.
+- Changing a rider moves those laps and PBs to that rider. Doing the same assignment again changes nothing (idempotent).
 
 ## Auto track and auto start/finish (the core)
 1. **Track match:** if the ride's points fall inside a known track's geofence, reuse that track and **its stored start/finish line**, so lap times are comparable across rides and riders. Otherwise create a new track (name it automatically from the nearest place, editable).
@@ -40,6 +43,7 @@ Golden set: **≥ 10 real rides** from our own Garmin (MX) and RaceBox Mini S, e
 5. Failure states: a corrupt or empty file gives a readable error and stores nothing. A ride with < 2 laps is stored as "no laps detected" with its map. An expired Garmin token shows a banner "Reconnect Garmin", and FIT upload still works.
 6. Partial states: a Garmin sync interrupted mid-run resumes without duplicating or losing rides.
 7. Rider reassignment across 5 selected rides updates the lists and PBs everywhere in one action. Repeating it is a no-op.
+7b. Lap-level: on one Garmin ride, assigning 2 laps (or one moto) to a kid moves exactly those laps into the kid's history and PB and out of the owner's; the ride shows both rider chips. Repeating it is a no-op. A later whole-ride assignment overrides it for all laps.
 8. The PWA installs on iPhone (Safari) and Android (Chrome). The ride view is usable at 375 px width with gloves-off taps (targets ≥ 44 px).
 9. Security: HTTPS only. The Garmin token is encrypted at rest with a key that isn't in the repo. There's no public signup. The security review (`tlb-security-review`) passes before the first deploy.
 
