@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "mx_track",
+  "project_id": "cacfad84-98eb-418b-8c42-2dab18a4c0d3"
+}
