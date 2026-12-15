@@ -163,6 +163,8 @@ pub struct Scenario {
     pub idle_start_s: f64,
     pub base_speed: f64,
     pub seed: u64,
+    /// Stand still for `secs` at 60 % of complete lap number `lap` (1-based) of the first moto.
+    pub lap_stop: Option<(usize, f64)>,
 }
 
 impl Scenario {
@@ -177,6 +179,7 @@ impl Scenario {
             idle_start_s: 40.0,
             base_speed: 13.0,
             seed,
+            lap_stop: None,
         }
     }
 }
@@ -214,7 +217,21 @@ pub fn truth(sc: &Scenario) -> Vec<(f64, Xy, f64)> {
         let mut s = start_s;
         let mut lap_k = -1i64;
         let mut lap_factor = 1.0;
+        let mut stopped = false;
         while s < end_s {
+            if let Some((lap, secs)) = sc.lap_stop
+                && mi == 0
+                && !stopped
+                && s >= (lap as f64 + 0.6) * l
+            {
+                stopped = true;
+                let p = sc.lp.at(s);
+                let end = t + secs;
+                while t < end {
+                    out.push((t, p, 0.0));
+                    t += dt;
+                }
+            }
             let k = (s / l).floor() as i64;
             if k != lap_k {
                 lap_k = k;
