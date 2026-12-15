@@ -140,5 +140,6 @@ This repo is **public**. Before every commit:
   `tests/golden/` (gitignored), a clone of the private repo `sherzing/track-timer-golden`.
   Tests that need them must skip cleanly when the folder is missing.
 - No references to third-party lap-timer products (D-11).
+- **Enforced** by `scripts/guard-commit.sh`, called from `.beads/hooks/pre-commit` (`git config core.hooksPath .beads/hooks`, relative!). It blocks ride files (`.fit/.vbo/.gpx/.tcx/.kml/.csv` unless named `*.synthetic.*`), secret files and key patterns, tailnet hostnames and non-documentation IPs. Mark a real false positive with `guard:allow` on that line. Tests: `tests/guard/test_guard.sh`.
 - Commit author is the GitHub noreply address (set in local git config).
 - Beads data goes to the private Dolt remote `sherzing/track-timer-beads`, never to this repo.
