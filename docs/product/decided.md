@@ -2,6 +2,15 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-11 2026-12-15 [me] No references to third-party lap-timer products in docs, beads or Linear; describe the problem generically
+- D-10 2026-12-15 [me] Project renamed mx-track → **track-timer** (Linear project, bead prefix `tt-`, docs; local folder rename after this session)
+- D-9 2026-12-15 [assumed] Stack: PWA (TS) + Python FastAPI + Postgres; see ADR 001 — Garmin/FIT tooling is most mature in Python
+- D-8 2026-12-15 [me] Linear: new project `mx-track` in team SVE (renamed, see D-10)
+- D-7 2026-12-15 [me] One family account; kids are riders, not users
+- D-6 2026-12-15 [me] Public cloud host (not Tailscale) → track: full, security review before first deploy
+- D-5 2026-12-15 [me] Garmin auto-sync in slice 1 via unofficial Connect login; server keeps only the encrypted refresh token (ToS risk accepted)
+- D-4 2026-12-15 [me] Slice 1 = core loop: import → auto track + start/finish → laps, best/theoretical best, map, rider per ride, history. RaceBox = Mini S, file import; phones = iPhone + Android
+
 - D-3 2026-12-14 [me] Linear setup deferred to the first standard work item (bead mx-track-1ze)
 - D-2 2026-12-14 [me] Product docs stay stubs until the first slice's grill defines what mx-track is (bead mx-track-1ze)
 - D-1 2026-12-14 [me] Push policy `auto`: trunk-based, commit + push per closed bead after gates pass (bead mx-track-1ze)
