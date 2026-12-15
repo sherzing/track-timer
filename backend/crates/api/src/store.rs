@@ -634,7 +634,7 @@ async fn compute_with(
             let tid = match &p.track {
                 TrackDecision::Existing { id, .. } => Some(*id),
                 TrackDecision::New => {
-                    Some(create_track(c, venue, &p.analysis, activity, points).await?)
+                    Some(create_track(c, id, venue, &p.analysis, activity, points).await?)
                 }
                 TrackDecision::None => None,
             };
@@ -651,12 +651,21 @@ async fn compute_with(
 
 async fn create_track(
     c: &mut SqliteConnection,
+    ride_id: i64,
     venue: Option<i64>,
     a: &Analysis,
     activity: ActivityType,
     points: &[Point],
 ) -> Result<i64> {
-    let started = Utc::now();
+    // label from the ride's own month (e.g. "Venue 1 Dec 2025"); the user renames it later
+    let started_s: String = sqlx::query("SELECT started_at FROM rides WHERE id = ?")
+        .bind(ride_id)
+        .fetch_one(&mut *c)
+        .await?
+        .get(0);
+    let started = DateTime::parse_from_rfc3339(&started_s)
+        .map(|d| d.with_timezone(&Utc))
+        .unwrap_or_else(|_| Utc::now());
     let venue_id = match venue {
         Some(v) => v,
         None => {

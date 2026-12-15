@@ -136,7 +136,13 @@ None yet. Add `make check` (or `npm run check`) with the first code and name it 
 - Golden accuracy report: `make test-golden` (needs the private `tests/golden/` clone; skips cleanly without it).
 
 ## Run & reach
-Nothing runs yet. Fill this in (URL, port, service, restart, preview port) the first time something needs to run.
+- **URL (tailnet only):** the machine's Tailscale name on **port 8443** over HTTPS (`tailscale serve --https=8443 http://127.0.0.1:8787`). Port 443 of that name has an unrelated *Funnel* (public) handler: never mount track-timer there. A nicer name `svc:track-timer` is configured but needs the service defined/approved in the Tailscale admin console (human bead).
+- **Serves it:** systemd user unit `track-timer.service` → `backend/target/release/track-timer serve` on `127.0.0.1:8787`, web build from `app/build/web`, data in `~/.local/share/track-timer` (DB, write-once `raw/`, `initial-password.txt` 0600 on first start).
+- **Restart after changes:** `make build-web && (cd backend && cargo build --release) && systemctl --user restart track-timer`. Health: `curl -s http://127.0.0.1:8787/api/health`.
+- **Backups:** `track-timer-backup.timer` daily 03:30 → `scripts/backup-daily.sh` (verified copy into `~/.local/share/track-timer-backups/daily-*`, keeps 14). Same disk for now; off-host is a GAP.
+- **Preview port for branches:** `127.0.0.1:8788` with a throwaway `TT_DATA_DIR` (never point a preview at the real data dir).
+- **Maintenance CLI:** `TT_DATA_DIR=… track-timer import|rebuild|check|backup|set-password|golden` (see `track-timer` without args).
+- **Golden rides format:** `tests/golden/<name>.fit|.csv` + `<name>.laps.txt` (reference lap times, one per line, `95.2` or `1:35.2`). `make test-golden` writes `reports/golden.md` (gitignored, private).
 
 ## Public repo rules
 This repo is **public**. Before every commit:

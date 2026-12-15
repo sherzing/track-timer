@@ -216,6 +216,11 @@ async fn check3_10_tracks_reuse_new_layout_type_and_gate_move_keeps_riders() {
         "same layout = same track"
     );
     assert_eq!(s1.track.as_ref().unwrap().track_type, "motocross");
+    assert!(
+        s1.track.as_ref().unwrap().label.ends_with("Dec 2025"),
+        "label from the ride month: {}",
+        s1.track.as_ref().unwrap().label
+    );
     let (d1, d2) = (
         app.ride_detail(r1).await.unwrap(),
         app.ride_detail(r2).await.unwrap(),
