@@ -1,4 +1,4 @@
-status: draft — awaiting your accept (frozen once accepted)
+status: accepted 2026-12-15 (frozen)
 track: full (cloud-hosted, holds a Garmin session token and children's location data)
 
 # Intent — track-timer, slice 01 core loop

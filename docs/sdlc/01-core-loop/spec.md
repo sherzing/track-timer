@@ -1,4 +1,6 @@
-status: draft — backs intent.md (01 core loop)
+status: accepted 2026-12-15 — backs intent.md (01 core loop)
+
+> **Split 2026-12-15 (D-24):** Garmin **auto-sync** (the Rust login, check 6, the token parts of check 5, the sync part of check 12) and the track **merge / split / move / archive** actions (part of check 10, step 6 of Auto track) moved to slice 02 (epic tt-1rj). In slice 01, Garmin rides come in by **.fit upload**, keeping their activity type.
 
 # Spec — 01 core loop
 
