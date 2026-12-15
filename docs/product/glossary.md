@@ -11,3 +11,6 @@ _Domain terms, one line each._
 - **Moto:** a block of laps without a break longer than 60 s.
 - **Theoretical best:** the sum of the best times for each of the lap's auto-split segments.
 - **Golden ride:** a real ride with reference lap times from a manually set line, used as the acceptance fixture.
+- **Activity type:** the sport of a ride (motocross, cycling, mtb, running, …). It selects the lap-engine thresholds (the activity profile).
+- **Track zone:** the part of a ride's trace on the track loop (passed ≥ 3 times). The parking lot and access road before and after it are trimmed off as off-track.
+- **Confidence:** a 0–1 score for how cleanly the track zone was found. Below the threshold, the app asks for one tap to confirm the entry/exit, and the track remembers the answer.

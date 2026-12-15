@@ -1,5 +1,5 @@
 # ADR 001 — PWA + Python API + Postgres on a public cloud host
-status: accepted (assumed) 2026-12-15, bead: see 01-core-loop epic
+status: superseded by ADR 002 on 2026-12-15 (was: accepted (assumed) 2026-12-15)
 
 **Context.** It has to work on iPhone and Android phones plus the web. Sources: Garmin (auto-sync) and RaceBox Mini S (file). The family isn't on Tailscale.
 **Decision.** One installable PWA frontend (TypeScript) and a Python FastAPI backend with Postgres on a public cloud host.

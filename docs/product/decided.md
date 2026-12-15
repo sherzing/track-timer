@@ -2,6 +2,11 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-18 2026-12-15 [me] Activities: generic model now (activity type per ride, all Garmin GPS types synced, laps for any loop with per-activity profiles), MX focus; best efforts/segments for non-loop rides in a later slice (bead tt-4p4)
+- D-17 2026-12-15 [me] Track entry/exit is a judgement call (parking-lot start, joining mid-loop): solved by geometry (track zone = repeated passes) + confidence score + one-tap confirm remembered per track; no LLM (bead tt-4p4)
+- D-16 2026-12-15 [me] Garmin Connect login ported to Rust (no Python sidecar); if it takes > ~2 days or keeps breaking, ship FIT upload only and decide again (bead tt-4p4)
+- D-15 2026-12-15 [me] Storage SQLite (embedded, no DB server), chosen over NoSQL because the data is relational; supersedes Postgres in D-9 (ADR 002, bead tt-4p4)
+- D-14 2026-12-15 [me] Backend Rust (axum) instead of Python; client Flutter (web/PWA build in slice 1, native later from the same code) [assumed: Flutter from day one rather than a TS PWA first]; supersedes D-9 (ADR 002, bead tt-4p4)
 - D-13 2026-12-15 [me] Rider attaches per lap (ride has a default): a kid can wear the watch, or a parent rides behind a kid and those laps go to the kid. Lap/moto-level assignment, not ride splitting [assumed] (bead tt-4p4)
 - D-12 2026-12-15 [me] Repo public, MIT licence (confirmed by you 2026-12-15); beads + golden rides in separate private repos; noreply commit author (bead tt-4xs)
 - D-11 2026-12-15 [me] No references to third-party lap-timer products in docs, beads or Linear; describe the problem generically
