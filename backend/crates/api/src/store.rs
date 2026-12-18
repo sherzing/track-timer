@@ -330,6 +330,22 @@ impl App {
         .get(0);
         if setting(&mut tx, "owner_id").await?.is_none() {
             set_setting(&mut tx, "owner_id", Some(id.to_string())).await?;
+            // Watch rides imported before any rider existed belong to the owner, as they would
+            // have had the owner existed (D-25). RaceBox rides stay unassigned.
+            let orphans: Vec<i64> = sqlx::query(
+                "UPDATE rides SET default_rider_id = ? WHERE default_rider_id IS NULL AND source IN (?, ?) RETURNING id",
+            )
+            .bind(id)
+            .bind(Source::FitUpload.as_str())
+            .bind(Source::GarminSync.as_str())
+            .fetch_all(&mut *tx)
+            .await?
+            .iter()
+            .map(|r| r.get(0))
+            .collect();
+            for ride in orphans {
+                apply_riders(&mut tx, ride).await?;
+            }
         }
         tx.commit().await?;
         self.rider(id).await

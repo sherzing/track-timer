@@ -211,7 +211,7 @@ class _TrashScreenState extends State<TrashScreen> {
                           minTileHeight: 64,
                           leading: Icon(activityIcon(r.activityType)),
                           title: Text(r.track?.label ?? 'no laps detected'),
-                          subtitle: Text('${fmtDay(r.startedAt)} ${fmtTime(r.startedAt)} · ${r.defaultRider.name}'),
+                          subtitle: Text('${fmtDay(r.startedAt)} ${fmtTime(r.startedAt)} · ${r.defaultRider?.name ?? 'no rider'}'),
                           trailing: TextButton(onPressed: () => _restore(r), child: const Text('Restore')),
                         ),
                     ]),

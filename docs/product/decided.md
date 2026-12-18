@@ -2,6 +2,7 @@
 
 _Every decision, newest first. Format: `D-<n> <date> [me|data:src|assumed|inferred] <decision> — <why> (bead <id>)`_
 
+- D-25 2026-12-18 [assumed] Rides imported before any rider exists have no rider (shown as "no rider", no crash); the first rider added takes the Garmin ones, RaceBox ones stay unassigned — found when 153 real Garmin rides were imported before riders were set up (bead tt-ctx)
 - D-24 2026-12-15 [me] Slice 01 split: Garmin Rust auto-sync + track merge/split/archive move to slice 02 (tt-1rj); slice 01 takes Garmin via .fit upload. Try-it on this machine via Tailscale until the security review allows a cloud deploy (bead tt-4p4)
 - D-23 2026-12-15 [me] Start/finish line is a gate across the track width (4–5 m MX) plus GPS margin; tolerances tuned on your Garmin golden rides via reports/golden.md [assumed: 20 m default gate for 1 Hz] (bead tt-4p4)
 - D-22 2026-12-15 [me] Data safety is a hard requirement: raw files byte-for-byte write-once with SHA-256, atomic imports, read-only to Garmin, trash instead of delete, backups + tested restore, daily integrity check [assumed: the concrete mechanisms] (bead tt-4p4)

@@ -23,7 +23,7 @@ status: accepted 2026-12-15 — backs intent.md (01 core loop)
 
 ## Riders
 - A family account manages **riders**: a name, a colour, and optionally the bike.
-- Every ride has a **default rider**, and every **lap belongs to exactly one rider** (the ride's default unless set otherwise). Defaults only, every ride can be reassigned: a Garmin ride goes to **whoever currently wears the watch** (the owner unless you switch it, e.g. "watch is with Kid A today"; new synced rides go to them until you switch back); a RaceBox ride goes to the **last rider used with that source**.
+- Every ride has a **default rider**, and every **lap belongs to exactly one rider** (the ride's default unless set otherwise). Defaults only, every ride can be reassigned: a Garmin ride goes to **whoever currently wears the watch** (the owner unless you switch it, e.g. "watch is with Kid A today"; new synced rides go to them until you switch back); a RaceBox ride goes to the **last rider used with that source**. Rides imported before any rider exists show "no rider"; when the first rider (the owner) is added, the watch rides among them go to the owner, and RaceBox rides stay unassigned (D-25).
 - **Whole rides:** you can multi-select rides (e.g. "all of Saturday's RaceBox rides") or a single ride of a day (e.g. the one Garmin ride where a kid wore the watch) and set a rider for all of them in one action. This sets the rider of every lap in those rides.
 - **Some laps:** in the ride view you can select laps or a whole moto and set a rider for just those (e.g. laps 4–5 of the parent's ride, ridden behind a kid, go to the kid). A watch handover in the pits (> 60 s stop) shows up as a new moto, so it's one tap.
 - The ride list shows a chip for every rider who has laps in the ride.

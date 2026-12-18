@@ -132,4 +132,19 @@ void main() {
     expect(h.tracks.first.track.venueName, isNotEmpty);
     expect(h.tracks.any((t) => t.track.label == 'DMX season 25/26'), isTrue);
   });
+
+  test('a ride with no rider yet parses (imported before any rider existed)', () {
+    final j = jsonDecode(rideDetailJson) as Map<String, dynamic>;
+    j['default_rider'] = null;
+    j['riders'] = <dynamic>[];
+    for (final l in j['laps'] as List) {
+      (l as Map<String, dynamic>)['rider'] = null;
+    }
+    if (j['best_lap'] != null) (j['best_lap'] as Map<String, dynamic>)['rider'] = null;
+    final d = RideDetail.fromJson(j);
+    expect(d.summary.defaultRider, isNull);
+    expect(d.laps.first.rider, isNull);
+    final again = RideDetail.fromJson(jsonDecode(jsonEncode(d.toJson())) as Map<String, dynamic>);
+    expect(again.summary.defaultRider, isNull);
+  });
 }

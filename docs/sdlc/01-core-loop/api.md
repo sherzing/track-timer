@@ -25,10 +25,10 @@ RideSummary{ "id": 7, "started_at": "...", "source": "fit_upload" /*|racebox_fil
              "track": { "id": 3, "label": "DMX season 26/27", "type": "motocross" } /*nullable*/,
              "status": "laps" /*|no_laps*/, "lap_count": 14 /*complete laps*/, "best_lap_s": 95.2 /*nullable*/,
              "riders": [RiderChip],          // every rider with laps in the ride, default rider first
-             "default_rider": RiderChip, "needs_confirm": false }
+             "default_rider": RiderChip /*null while no rider exists*/, "needs_confirm": false }
 Lap        { "idx": 3, "moto": 1, "start_s": 400.1, "end_s": 495.3, "duration_s": 95.2,
              "kind": "complete" /*|out|in|partial*/, "reason": null /*|"pit_stop"|"off_loop"|"too_slow"|"too_fast"*/,
-             "rider": RiderChip, "delta_to_best_s": 0.0 /*null unless complete*/,
+             "rider": RiderChip /*null when the ride has none*/, "delta_to_best_s": 0.0 /*null unless complete*/,
              "sectors_s": [22.1, 25.0, 24.3, 23.8] /*null if a split gate was missed*/ }
 Point      [t_s, lat, lon, speed_mps]       // compact array, map-ready, downsampled to ≤ 3000 per ride
 RideDetail RideSummary + {

@@ -195,7 +195,8 @@ class RideSummary {
   final int lapCount;
   final double? bestLapS;
   final List<RiderChip> riders;
-  final RiderChip defaultRider;
+  /// Null until a rider exists for this ride (e.g. imported before any rider was added).
+  final RiderChip? defaultRider;
   final bool needsConfirm;
 
   const RideSummary({
@@ -230,7 +231,7 @@ class RideSummary {
         riders: [
           for (final r in j['riders'] as List) RiderChip.fromJson(r as Map<String, dynamic>),
         ],
-        defaultRider: RiderChip.fromJson(j['default_rider'] as Map<String, dynamic>),
+        defaultRider: RiderChip.fromJsonN(j['default_rider']),
         needsConfirm: j['needs_confirm'] as bool,
       );
 
@@ -246,7 +247,7 @@ class RideSummary {
         'lap_count': lapCount,
         'best_lap_s': bestLapS,
         'riders': [for (final r in riders) r.toJson()],
-        'default_rider': defaultRider.toJson(),
+        'default_rider': defaultRider?.toJson(),
         'needs_confirm': needsConfirm,
       };
 }
@@ -259,7 +260,8 @@ class Lap {
   final double durationS;
   final String kind;
   final String? reason;
-  final RiderChip rider;
+  /// Null when neither the lap nor its ride has a rider yet.
+  final RiderChip? rider;
   final double? deltaToBestS;
   final List<double>? sectorsS;
 
@@ -310,7 +312,7 @@ class Lap {
         durationS: _d(j['duration_s']),
         kind: j['kind'] as String,
         reason: j['reason'] as String?,
-        rider: RiderChip.fromJson(j['rider'] as Map<String, dynamic>),
+        rider: RiderChip.fromJsonN(j['rider']),
         deltaToBestS: _dn(j['delta_to_best_s']),
         sectorsS: j['sectors_s'] == null
             ? null
@@ -326,7 +328,7 @@ class Lap {
         'duration_s': durationS,
         'kind': kind,
         'reason': reason,
-        'rider': rider.toJson(),
+        'rider': rider?.toJson(),
         'delta_to_best_s': deltaToBestS,
         'sectors_s': sectorsS,
       };

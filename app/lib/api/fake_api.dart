@@ -162,7 +162,7 @@ class FakeApi extends Api {
     }
     final riders = <RiderChip>[r.defaultRider];
     for (final l in r.laps) {
-      if (!riders.contains(l.rider)) riders.add(l.rider);
+      if (l.rider != null && !riders.contains(l.rider)) riders.add(l.rider!);
     }
     final track = r.trackId == null ? null : _tracks[r.trackId];
     final summary = RideSummary(
@@ -289,7 +289,7 @@ class FakeApi extends Api {
     // Chips everywhere follow the rider.
     for (final ride in _rides.values) {
       if (ride.defaultRider.id == id) ride.defaultRider = updated.chip;
-      ride.laps = [for (final l in ride.laps) l.rider.id == id ? l.withRider(updated.chip) : l];
+      ride.laps = [for (final l in ride.laps) l.rider?.id == id ? l.withRider(updated.chip) : l];
     }
     return updated;
   }
@@ -470,7 +470,7 @@ class FakeApi extends Api {
     final byTrack = <int, List<HistoryRide>>{};
     for (final r in _live) {
       if (r.trackId == null) continue;
-      final mine = r.laps.where((l) => l.isComplete && l.rider.id == riderId).toList();
+      final mine = r.laps.where((l) => l.isComplete && l.rider?.id == riderId).toList();
       if (mine.isEmpty) continue;
       final times = mine.map((l) => l.durationS).toList();
       final mean = times.reduce((a, b) => a + b) / times.length;

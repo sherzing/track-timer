@@ -139,8 +139,8 @@ void main() {
     expect(call.args['lap_idxs'], [2, 3]);
     expect(call.args['rider_id'], 3);
     final after = await api.ride(1);
-    expect(after.laps.firstWhere((l) => l.idx == 2).rider.name, 'Kid B');
-    expect(after.laps.firstWhere((l) => l.idx == 4).rider.name, 'Dad');
+    expect(after.laps.firstWhere((l) => l.idx == 2).rider?.name, 'Kid B');
+    expect(after.laps.firstWhere((l) => l.idx == 4).rider?.name, 'Dad');
   });
 
   testWidgets('upload screen shows a status for every file', (tester) async {

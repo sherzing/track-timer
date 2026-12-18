@@ -79,8 +79,9 @@ IconData activityIcon(String type) => switch (type) {
 /// A small coloured rider chip (display only).
 class RiderChipView extends StatelessWidget {
   const RiderChipView(this.name, this.color, {super.key, this.dense = false});
-  RiderChipView.chip(RiderChip c, {Key? key, bool dense = false})
-      : this(c.name, c.colour, key: key, dense: dense);
+  /// A rider's chip; a grey "no rider" chip when [c] is null.
+  RiderChipView.chip(RiderChip? c, {Key? key, bool dense = false})
+      : this(c?.name ?? 'no rider', c?.colour ?? Colors.grey.shade400, key: key, dense: dense);
 
   final String name;
   final Color color;

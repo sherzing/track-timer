@@ -409,3 +409,54 @@ async fn check15_rebuild_from_raw_gives_same_laps_and_integrity_detects_damage()
         "never overwrite a backup"
     );
 }
+
+#[tokio::test]
+async fn watch_rides_imported_before_any_rider_go_to_the_first_rider() {
+    let (_d, app) = app().await;
+    let garmin = app
+        .import(&fit(&Scenario::mx(vec![4], 7), 2.5, 7, START), "w.fit")
+        .await
+        .ride_id
+        .unwrap();
+    let racebox = app
+        .import(&csv(&Scenario::mx(vec![4], 8), START + 7200), "k.csv")
+        .await
+        .ride_id
+        .unwrap();
+    assert!(
+        app.ride_summary(garmin)
+            .await
+            .unwrap()
+            .default_rider
+            .is_none()
+    );
+
+    let me = app.create_rider("Parent", "#E4572E", None).await.unwrap();
+    let w = app.ride_detail(garmin).await.unwrap();
+    assert_eq!(w.summary.default_rider.unwrap().id, me.id);
+    assert!(
+        w.laps
+            .iter()
+            .all(|l| l.rider.as_ref().map(|r| r.id) == Some(me.id))
+    );
+    // A RaceBox ride is a kid's as often as not: it stays unassigned.
+    assert!(
+        app.ride_summary(racebox)
+            .await
+            .unwrap()
+            .default_rider
+            .is_none()
+    );
+
+    // Only the first rider takes over: a later rider changes nothing.
+    let _kid = app.create_rider("Kid A", "#4CB944", None).await.unwrap();
+    assert_eq!(
+        app.ride_summary(garmin)
+            .await
+            .unwrap()
+            .default_rider
+            .unwrap()
+            .id,
+        me.id
+    );
+}
