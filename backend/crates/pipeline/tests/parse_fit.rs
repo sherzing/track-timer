@@ -57,3 +57,24 @@ fn csv_roundtrip_25hz() {
     assert_eq!(r.points.len(), s.len());
     assert!((r.points[100].t - s[100].0).abs() < 0.002);
 }
+
+#[test]
+fn sport_names_ending_in_mx_are_motocross() {
+    use pipeline::model::ActivityType;
+    use pipeline::parse::fit::activity_from;
+    // Watch apps for motocross often record as sport "generic" and only say MX in the name.
+    for name in ["TrackMX", "Some App MX II", "mx", "Moto-MX 2"] {
+        assert_eq!(
+            activity_from(Some("generic"), Some("generic"), Some(name)),
+            ActivityType::Motocross,
+            "{name}"
+        );
+    }
+    for name in ["Mixed", "Max run", "Remix"] {
+        assert_ne!(
+            activity_from(Some("generic"), Some("generic"), Some(name)),
+            ActivityType::Motocross,
+            "{name}"
+        );
+    }
+}

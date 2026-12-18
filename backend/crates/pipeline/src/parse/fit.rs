@@ -53,9 +53,15 @@ pub fn activity_from(sport: Option<&str>, sub: Option<&str>, name: Option<&str>)
         sub.unwrap_or(""),
         name.unwrap_or("")
     );
+    let all = all.to_lowercase();
     let has = |k: &str| all.contains(k);
+    // A word ending in "mx" ("TrackMX", "MX II"): motocross watch apps often record as sport
+    // "generic" and say MX only in the name.
+    let mx_word = all
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .any(|w| w.ends_with("mx"));
     if has("motocross")
-        || has(" mx")
+        || mx_word
         || has("motorcycling")
         || has("#22")
         || has("enduro")
