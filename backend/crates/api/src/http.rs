@@ -13,6 +13,7 @@ use serde::Deserialize;
 use serde_json::json;
 use std::path::PathBuf;
 use tower_http::services::{ServeDir, ServeFile};
+use tower_http::set_header::SetResponseHeaderLayer;
 
 #[derive(Clone)]
 pub struct Ctx {
@@ -78,7 +79,15 @@ pub fn router(ctx: Ctx, web_dir: Option<PathBuf>) -> Router {
     let mut r = Router::new().nest("/api", api).with_state(ctx);
     if let Some(dir) = web_dir {
         let index = dir.join("index.html");
-        r = r.fallback_service(ServeDir::new(dir).fallback(ServeFile::new(index)));
+        // no-cache = "ask before reusing": a reload after a deploy gets the new app, and an
+        // unchanged file still costs only a 304 (ServeDir answers If-Modified-Since).
+        let files = Router::new()
+            .fallback_service(ServeDir::new(dir).fallback(ServeFile::new(index)))
+            .layer(SetResponseHeaderLayer::overriding(
+                axum::http::header::CACHE_CONTROL,
+                axum::http::HeaderValue::from_static("no-cache"),
+            ));
+        r = r.fallback_service(files);
     }
     r
 }

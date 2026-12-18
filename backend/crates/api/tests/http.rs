@@ -138,3 +138,35 @@ async fn auth_upload_and_list() {
         .unwrap();
     assert_eq!(missing.status(), StatusCode::NOT_FOUND);
 }
+
+/// After a deploy, a plain reload must load the new app: browsers may not reuse a cached copy
+/// of the web files without asking the server first.
+#[tokio::test]
+async fn web_files_are_revalidated_on_every_load() {
+    let (_d, app) = app().await;
+    let web = tempfile::tempdir().unwrap();
+    std::fs::write(web.path().join("index.html"), "<html></html>").unwrap();
+    std::fs::write(web.path().join("main.dart.js"), "// app").unwrap();
+    let router = api::http::router(
+        api::http::Ctx {
+            app,
+            cookie_secure: false,
+        },
+        Some(web.path().to_path_buf()),
+    );
+    for uri in ["/", "/main.dart.js", "/rides/7"] {
+        let res = router
+            .clone()
+            .oneshot(Request::get(uri).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::OK, "{uri}");
+        assert_eq!(
+            res.headers()
+                .get(header::CACHE_CONTROL)
+                .map(|v| v.to_str().unwrap()),
+            Some("no-cache"),
+            "{uri}"
+        );
+    }
+}

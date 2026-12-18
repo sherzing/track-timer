@@ -20,7 +20,7 @@ thiserror.workspace = true
 anyhow.workspace = true
 axum = { version = "0.8", features = ["multipart", "macros"] }
 tokio = { version = "1", features = ["full"] }
-tower-http = { version = "0.6", features = ["fs", "trace", "limit"] }
+tower-http = { version = "0.6", features = ["fs", "trace", "limit", "set-header"] }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite", "macros", "migrate", "chrono"] }
 chrono = { version = "0.4", features = ["serde"] }
 sha2 = "0.10"
